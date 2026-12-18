@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101316" />
+  <meta name="description" content="Mayank Raj — Documented achievements, performance snapshots, and strategic outcomes across featured brands and agency leadership." />
+  <title>Mayank Raj — Achievement Highlights</title>
+  <link rel="icon" href="assets/logo/mayank website logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="achievements.css" />
+  <script src="achievements.js" defer></script>
+  <script src="animations.js" defer></script>
+</head>
+<body>
+  <!-- Ambient Background Motion -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+
+  <a class="skip-link" href="#preview">Skip to achievements</a>
+  <header class="site-header">
+    <div class="wrap nav-layout">
+      <a href="index.html" class="wordmark" aria-label="Mayank Raj, home"><img class="wordmark-logo" src="assets/logo/mayank website logo.svg" alt="" width="34" height="34" /><span>MAYANK <strong>RAJ<span class="wordmark-dot">.</span></strong></span></a>
+      <button class="mobile-menu" id="menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <nav id="primary-nav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html#selected">Selected work</a>
+        <a href="index.html#projects">All projects</a>
+        <a href="index.html#approach">My approach</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="achievements.html" class="is-current" aria-current="page">Achievements</a>
+        <a href="index.html#contact" class="nav-contact" data-magnetic>Get in touch <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap ach-page-main">
+    <section class="ach-page-hero" aria-labelledby="ach-page-heading">
+      <p class="eyebrow anim-fade-up"><span class="mini-dot"></span> MAYANK RAJ / PORTFOLIO ACHIEVEMENTS</p>
+      <h1 id="ach-page-heading" class="anim-split-text">Achievement <em>highlights.</em></h1>
+      <p class="ach-page-intro anim-fade-up" data-delay="140">Documented performance metrics, strategic outcomes, and context notes across client brands and agency leadership.</p>
+      <nav id="links" class="ach-brand-pills anim-fade-up" data-delay="280" aria-label="Jump to brand achievement"></nav>
+    </section>
+
+    <section id="preview" class="ach-preview-list" aria-label="All brand and leadership achievements"></section>
+  </main>
+
+  <footer><div class="wrap footer-layout"><span>MAYANK RAJ <span class="wordmark-dot">✳</span></span><span>Marketing strategy / creative direction</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+
+  <!-- Mouse Ripple & Custom Cursor -->
+  <div id="click-ripple-container" aria-hidden="true"></div>
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true"></div>
+  <div class="custom-cursor-dot" id="custom-cursor-dot" aria-hidden="true"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const api = window.MR_Achievements;
+      const linksEl = document.getElementById('links');
+      const previewEl = document.getElementById('preview');
+      if (!api || !linksEl || !previewEl) return;
+
+      api.entries.forEach((x, i) => {
+        const link = document.createElement('a');
+        link.href = '#brand-' + i;
+        link.textContent = x.name;
+        linksEl.appendChild(link);
+
+        const article = document.createElement('article');
+        article.className = 'preview-item';
+        article.id = 'brand-' + i;
+
+        const h = document.createElement('h2');
+        h.textContent = x.name;
+        article.appendChild(h);
+
+        const wrap = document.createElement('div');
+        wrap.innerHTML = (i === api.entries.length - 1)
+          ? api.renderFounder({ company: 'Bigshot Digital Solutions' })
+          : api.render({ id: x.aliases[0] });
+        const innerAch = wrap.querySelector('#cs-achievements');
+        if (innerAch) innerAch.removeAttribute('id');
+        article.appendChild(wrap);
+
+        previewEl.appendChild(article);
+      });
+
+      const menu = document.getElementById('menu-toggle');
+      const nav = document.getElementById('primary-nav');
+      if (menu && nav) {
+        menu.addEventListener('click', () => {
+          const open = nav.classList.toggle('is-open');
+          menu.setAttribute('aria-expanded', String(open));
+        });
+        nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+          nav.classList.remove('is-open');
+          menu.setAttribute('aria-expanded', 'false');
+        }));
+      }
+    });
+  </script>
+</body>
+</html>
